@@ -9,8 +9,9 @@ endIndex -- 结束索引（不包括）。
 
 public class Test {
     public static void main(String args[]) {
+
         String Str = new String("www.runoob.com");
- 
+
         System.out.print("返回值 :" );
         System.out.println(Str.substring(4) );    --www.   0123    r(4)   runoob.com  起始索引包括
  
