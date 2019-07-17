@@ -1,7 +1,7 @@
 从 JDK 1.1 开始，应该使用Calendar 类实现日期和时间字段之间转换，使用DateFormat 类来格式化和解析日期字符串。  
 Date 中的相应方法已废弃。  
 
-SimpleDateFormat是DateFormat的一个优秀的实现类，它增强了一个重要的性质。它允许自定义格式输出模板。构造SimpleDateFormat实例的时候，可以传入一个pattern作为输出模板。看个例子：   
+# SimpleDateFormat是DateFormat的一个优秀的实现类，它增强了一个重要的性质。它允许自定义格式输出模板。构造SimpleDateFormat实例的时候，可以传入一个pattern作为输出模板。看个例子：   
 ```
     public static void main(String[] args) {
         Calendar c = Calendar.getInstance();   --获得对象
@@ -16,7 +16,13 @@ SimpleDateFormat是DateFormat的一个优秀的实现类，它增强了一个重
         // 调用parse()方法，将字符串转换为日期
         Date date = sdf.parse(d);
         System.out.println(date);    --Mon May 07 15:05:36 CST 2018
+        
+        sdf.setLenient(false);
+        sdf.parse("2019/22/1");   --出现异常
 
+        SimpleDateFormat.setLenient(true/false)  
+        --true为自动计算日期 如：2019/22/1   这个日期不合规范的，所以就进行计算，计算得2020/10/1
+        --false就不会把你输入的日期进行计算，如22就是不合法日期，直接异常。
     }
 ```
 上述的代码中，字符串yyyy年MM月dd日 E HH时mm分ss秒就是一个模板pattern，其中：
@@ -28,10 +34,8 @@ E表示星期几
 HH表示使用两位数字表示小时（24以内）
 mm和ss分别表示分钟和秒数
 
-SimpleDateFormat的setLenient(true/false)-----自动计算日期
---true为自动计算日期 如：2019/22/1   这个日期不合规范的，所以就进行计算，不会报异常，计算得2020/10/1
---false就不会把你输入的日期进行计算，如22就是不合法日期，直接异常。
 
+# Calendar 类
 以前我们是可以使用Date来处理日期年月日的，但是由于该类不支持国际化等原因，现在其中大部分方法被注解，不再推荐使用，现在的Date类更像是代表着某一个时刻的对象，而处理年月日的这种转换则完全交给了Calendar类处理。所以Calendar目前是日期时间处理中的核心类
 ```
         Calendar calendar = Calendar.getInstance();  //获得对象
