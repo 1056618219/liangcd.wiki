@@ -1,7 +1,8 @@
 从 JDK 1.1 开始，应该使用Calendar 类实现日期和时间字段之间转换，使用DateFormat 类来格式化和解析日期字符串。  
-Date 中的相应方法已废弃。  
+Date 中的相应方法已废弃。
 
 # SimpleDateFormat
+
 SimpleDateFormat是DateFormat的一个优秀的实现类，它增强了一个重要的性质。它允许自定义格式输出模板。构造SimpleDateFormat实例的时候，可以传入一个pattern作为输出模板。看个例子：   
 ```
     public static void main(String[] args) {
