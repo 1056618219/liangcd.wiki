@@ -2,7 +2,6 @@ eureka:
   client:
     serviceUrl:
 #      defaultZone: http://localhost:9999/eureka
-      defaultZone: http://10.93.113.91:9999/eureka
   instance:
     prefer-ip-address: true   就可以将IP注册到Eureka Server上，而如果不配置就是机器的主机名。
     lease-renewal-interval-in-seconds: 5 
